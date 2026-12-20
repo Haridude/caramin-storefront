@@ -55,7 +55,7 @@ function showSlide(i){
   hero.style.setProperty('--hero-base',s.base);hero.style.setProperty('--hero-rgb',s.rgb);
   $('#hero-image').src=photo(s.image);$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
   $('#hero-title').innerHTML=s.title;$('#hero-kicker').textContent=s.kicker;$('#hero-description').textContent=s.description;
-  $('#hero-shop').innerHTML=s.label+' <span aria-hidden="true">↗</span>';$('#slide-number').textContent='0'+(slide+1);
+  $('#hero-shop').innerHTML=s.label;$('#slide-number').textContent='0'+(slide+1);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     [$('.hero-copy'),$('#hero-image')].forEach(el=>el.animate([{opacity:.25},{opacity:1}],{duration:450,easing:'ease-out'}));
   }
@@ -112,8 +112,6 @@ document.addEventListener('click',e=>{
   if(b.id==='next-slide')showSlide(slide+1);
   if(b.id==='hero-shop'){setFilter(slides[slide].filter);$('#shop').scrollIntoView({behavior:'smooth'})}
   if(b.classList.contains('close-btn')||b.id==='continue-shop')closePanel();
-  if(b.dataset.zoom==='product' && selected?.image)viewImage(selected.image,selected.name);
-  if(b.id==='image-close')$('#image-viewer').close();
   if(b.id==='add-bag' && selected){
     const s=selected.sizes[Number($('#size').value)];if(s[1]==null)return;
     const item=cart.find(c=>c.id===selected.id&&c.size===s[0]);
@@ -134,7 +132,6 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='search-input')searchResults(e.target.value)});
 $('#overlay').addEventListener('click',closePanel);
 document.addEventListener('keydown',e=>{
-  if($('#image-viewer').open)return;
   if(!panel)return;
   if(e.key==='Escape')closePanel();
   if(e.key==='Tab'){
@@ -146,16 +143,6 @@ document.addEventListener('keydown',e=>{
   }
 });
 render();updateCount();
-function viewImage(image,name){
-  $('#full-image').src=photo(image);
-  $('#full-image').alt=name+' packaging';
-  $('#image-viewer').showModal();
-}
-$('#image-viewer').addEventListener('click',e=>{if(e.target===$('#image-viewer'))$('#image-viewer').close()});
-function viewCurrentSlide(){viewImage(slides[slide].image,slides[slide].title.replace(/<br>/g,' ').replace(/&amp;/g,'&'))}
-$('.hero-art').addEventListener('click',viewCurrentSlide);
-$('.hero-art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();viewCurrentSlide()}});
-$('#modal-content').addEventListener('click',e=>{if(e.target.id==='detail-photo'&&selected?.image)viewImage(selected.image,selected.name)});
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let autoSlide=null, focusHero=false, userPaused=false;
 function scheduleSlides(){
@@ -190,8 +177,8 @@ function renderProductPage(){
   galleryImages=[p.image,p.back,p.extra].filter(Boolean);
   galleryIndex=0;
   $('#product-page-content').innerHTML='<div class="product-page-layout"><div class="page-gallery">'+
-    (galleryImages.length?'<div class="gallery-stage"><button class="gallery-zoom" id="page-zoom" aria-label="Enlarge product image"><img id="page-image" src="'+photo(galleryImages[0])+'" alt="'+p.name+' packaging"></button></div><div class="page-gallery-nav"><button id="gallery-prev" aria-label="Previous image">←</button><div class="gallery-thumbs">'+galleryImages.map((im,i)=>'<button data-thumb="'+i+'" aria-label="Product image '+(i+1)+'" aria-pressed="'+(i===0)+'"><img src="'+photo(im)+'" alt=""></button>').join('')+'</div><button id="gallery-next" aria-label="Next image">→</button></div>':art(p))+
-    '</div><div class="page-purchase"><div class="product-category">'+p.category+'</div><h1>'+p.name+'</h1><p>'+p.description+'</p><div class="page-price price" id="detail-price">'+money(p.sizes[0][1])+'</div><label for="size">Pack size</label><select class="size-select" id="size">'+p.sizes.map((s,i)=>'<option value="'+i+'">'+s[0]+(s[1]==null?' · price pending':'')+'</option>').join('')+'</select><button class="gold-btn" id="add-bag" '+(p.sizes[0][1]==null?'disabled':'')+'>Add to bag ↗</button><p class="purchase-note">Shopping preview · Payments are unavailable.</p></div></div>';
+    (galleryImages.length?'<div class="gallery-stage"><div class="gallery-zoom"><img id="page-image" src="'+photo(galleryImages[0])+'" alt="'+p.name+' packaging"></div></div><div class="page-gallery-nav"><button id="gallery-prev" aria-label="Previous image">←</button><div class="gallery-thumbs">'+galleryImages.map((im,i)=>'<button data-thumb="'+i+'" aria-label="Product image '+(i+1)+'" aria-pressed="'+(i===0)+'"><img src="'+photo(im)+'" alt=""></button>').join('')+'</div><button id="gallery-next" aria-label="Next image">→</button></div>':art(p))+
+    '</div><div class="page-purchase"><div class="product-category">'+p.category+'</div><h1>'+p.name+'</h1><p>'+p.description+'</p><div class="page-price price" id="detail-price">'+money(p.sizes[0][1])+'</div><label for="size">Pack size</label><select class="size-select" id="size">'+p.sizes.map((s,i)=>'<option value="'+i+'">'+s[0]+(s[1]==null?' · price pending':'')+'</option>').join('')+'</select><button class="gold-btn" id="add-bag" '+(p.sizes[0][1]==null?'disabled':'')+'>Add to bag</button><p class="purchase-note">Shopping preview · Payments are unavailable.</p></div></div>';
   $('.page-purchase').insertAdjacentHTML('beforeend','<section class="about-product"><h2>About this product</h2><p>'+p.description+'</p><p><strong>Pack sizes</strong> · '+p.sizes.map(s=>s[0]).join(', ')+'</p></section>');
   window.scrollTo(0,0);
 }
@@ -207,7 +194,6 @@ document.addEventListener('click',e=>{
   if(b.dataset.thumb!==undefined)showGallery(Number(b.dataset.thumb));
   if(b.id==='gallery-prev')showGallery(galleryIndex-1);
   if(b.id==='gallery-next')showGallery(galleryIndex+1);
-  if(b.id==='page-zoom'&&selected)viewImage(galleryImages[galleryIndex],selected.name);
 });
 window.addEventListener('hashchange',renderProductPage);
 renderProductPage();
