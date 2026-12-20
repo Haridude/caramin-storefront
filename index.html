@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292824">
+  <title>Caramin Extracts — Chocolate &amp; Cocoa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#" aria-label="Caramin Extracts home"><img src="assets/caramin-logo.png" alt="Caramin Extracts"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#shop" data-nav="Cocoa">Chocolate &amp; Cocoa</a>
+        <a href="#shop" data-nav="Spices">Spices</a>
+        <a href="#shop" data-nav="All">Shop all</a>
+        <a href="https://www.caramin.in/about.html">Our story</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="search-open" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="bag-btn" id="bag-open" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count">0</span></button>
+        <button class="icon-btn menu-btn" id="menu-open" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+      <a href="#shop" data-nav="Cocoa">Chocolate &amp; Cocoa</a><a href="#shop" data-nav="Spices">Spices</a><a href="#shop" data-nav="All">Shop all</a><a href="https://www.caramin.in/about.html">Our story</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Featured collections">
+      <div class="hero-art"><img id="hero-image" src="assets/cocoa-powder.webp" alt="Caramin cocoa powder packaging"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow light"><span class="rule"></span><span id="hero-kicker">FROM THE WESTERN GHATS</span></div>
+          <h1 id="hero-title">Chocolate<br>&amp; Cocoa.</h1>
+          <p id="hero-description">Explore Caramin’s cocoa collection, crafted for rich flavour in every cup and creation.</p>
+          <button class="gold-btn" id="hero-shop">Explore Chocolate &amp; Cocoa <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-controls">
+          <div class="slide-index"><span id="slide-number">01</span><span class="slide-line"></span><span>06</span></div>
+          <div class="arrows"><button id="pause-slide" aria-label="Pause automatic slides" aria-pressed="false">Ⅱ</button><button id="prev-slide" aria-label="Previous collection">←</button><button id="next-slide" aria-label="Next collection">→</button></div>
+        </div>
+      </div>
+    </section>
+    <div class="collection-strip"><span>CARAMIN EXTRACTS</span><i></i><span>CHOCOLATE &amp; COCOA</span><i></i><span>KERALA, INDIA</span></div>
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span class="rule"></span> THE COLLECTION</div><h2 id="collection-title">Chocolate &amp; Cocoa</h2></div>
+        <p id="collection-description">Explore cocoa essentials for chocolate making, baking and beverages.</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="active" data-filter="Cocoa">Chocolate &amp; Cocoa</button><button data-filter="Spices">Spices</button><button data-filter="All">All products</button>
+        </div>
+        <label class="sort-label">Sort <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <p id="empty-state" hidden>No products found. Try another search.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><img src="assets/caramin-logo.png" alt="Caramin Extracts"><p>Chocolate &amp; cocoa from Kerala.</p></div>
+      <nav aria-label="Footer navigation"><a href="#shop" data-nav="Cocoa">Chocolate &amp; Cocoa</a><a href="#shop" data-nav="Spices">Spices</a><a href="https://www.caramin.in/about.html">Our story</a></nav>
+    </div>
+    <div class="social-links" aria-label="Caramin social links">
+      <a href="https://www.instagram.com/caraminextracts/" target="_blank" rel="noopener noreferrer" aria-label="Caramin on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/p/Caramin-Extracts-100083381340819/" target="_blank" rel="noopener noreferrer" aria-label="Caramin on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V2.5c-.8-.2-2-.4-3.2-.4-3.4 0-5.4 2-5.4 5.6V9H7v4h2.4v8Z" fill="currentColor" stroke="none"/></svg><span>Facebook</span></a>
+      <a href="https://www.indiamart.com/caramin-extracts/profile.html" target="_blank" rel="noopener noreferrer" aria-label="Caramin on IndiaMART"><span class="mart-mark" aria-hidden="true">IM</span><span>IndiaMART</span></a>
+    </div>
+    <div class="footer-bottom"><p>© Caramin Extracts</p><a href="#">Back to top ↑</a></div>
+  </footer>
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="panel-header"><h2 id="drawer-title"></h2><button class="close-btn" aria-label="Close panel">×</button></div>
+    <div id="drawer-content"></div>
+  </aside>
+  <section class="modal" id="product-modal" role="dialog" aria-modal="true" aria-label="Product details" hidden>
+    <button class="close-btn modal-close" aria-label="Close product details">×</button><div id="modal-content"></div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
