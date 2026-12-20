@@ -276,4 +276,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
 }
+@media(max-width:650px){
+  .hero-inner{min-height:585px;height:auto;padding-top:270px;padding-bottom:18px;justify-content:space-between}
+  .hero-art{height:340px}
+  .hero-art img,.hero-art img:hover{height:110%;top:-18px}
+  .hero-shade{background:linear-gradient(0deg,var(--hero-base,#462920) 0%,var(--hero-base,#462920) 38%,rgba(var(--hero-rgb,70,41,32),.85) 44%,transparent 59%)}
+}
+.hero-art img,.hero-art img:hover{
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at center,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at center,#000 65%,transparent 100%);
+  -webkit-mask-composite:source-over;
+  mask-composite:add;
+}
+@media(max-width:650px){.hero-art img,.hero-art img:hover{height:104%;top:-25px}}
 
