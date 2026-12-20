@@ -260,6 +260,8 @@ footer a{margin-left:auto}
   .hero-shade{background:linear-gradient(0deg,var(--hero-base,#462920) 0%,var(--hero-base,#462920) 35%,rgba(var(--hero-rgb,70,41,32),.95) 43%,transparent 60%)}
 }
 .hero-art img,.hero-art img:hover{-webkit-mask-image:none;mask-image:none;cursor:default}
+#product-modal .detail-visual{width:100%;aspect-ratio:4 / 5;overflow:hidden}
+#product-modal .detail-image{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center}
 @supports (-webkit-touch-callout: none){
   @media(max-width:650px){
     .hero-art img,.hero-art img:hover{
