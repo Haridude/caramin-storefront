@@ -1,5 +1,5 @@
 const products = [
-  {id:'powder',name:'Caramin Extracts Alkalised Cocoa Powder',category:'Cocoa',image:'cocoa-powder',extra:'cocoa-powder-detail',tag:'Cocoa collection',sizes:[['100g',192],['500g',null],['1kg',null]],description:'Alkalised cocoa powder with a smooth, rich flavour for baking and beverages. Medium fat 10–12%.'},
+  {id:'powder',name:'Alkalised Cocoa Powder',category:'Cocoa',image:'cocoa-powder',tag:'Cocoa collection',sizes:[['100g',192],['500g',null],['1kg',null]],description:'Alkalised cocoa powder with a smooth, rich flavour for baking and beverages. Medium fat 10–12%.'},
   {id:'butter',name:'Cocoa Butter',category:'Cocoa',image:'cocoa-butter',back:'cocoa-butter-back',sizes:[['500g',995]],description:'Unrefined, food-grade cocoa butter for bean-to-bar chocolate and baking.'},
   {id:'beans',name:'Cocoa Beans',category:'Cocoa',image:'cocoa-beans',back:'cocoa-beans-back',sizes:[['Pack size to be confirmed',null]],description:'Cocoa beans from the Caramin collection. Pack size and price will be confirmed.'},
   {id:'pepper',name:'Idukki Black Pepper',category:'Spices',image:'black-pepper',back:'black-pepper-back',sizes:[['100g',291],['500g',577]],description:'Single-origin dry black pepper from the high ranges of Idukki.'},
@@ -39,7 +39,7 @@ function render(){
     if(y==null)return -1;
     return sort==='low'?x-y:y-x;
   });
-  $('#product-grid').innerHTML=list.map(p=>'<article class="product-card"><button class="product-photo" data-product="'+p.id+'" aria-label="View '+p.name+'">'+art(p)+(p.tag?'<span class="product-tag">'+p.tag+'</span>':'')+'</button><div class="product-info"><div class="product-category">'+p.category+'</div><h3>'+p.name+'</h3><span class="price '+(p.sizes[0][1]==null?'pending':'')+'">'+money(p.sizes[0][1])+'</span><div class="card-actions"><button class="card-view" data-product="'+p.id+'">View product</button><button class="card-add" data-add="'+p.id+'" '+(p.sizes[0][1]==null?'disabled':'')+'>Add to bag</button></div></div></article>').join('');
+  $('#product-grid').innerHTML=list.map(p=>'<article class="product-card"><button class="product-photo" data-product="'+p.id+'" aria-label="View '+p.name+'">'+art(p)+(p.tag?'<span class="product-tag">'+p.tag+'</span>':'')+'</button><div class="product-info"><div class="product-category">'+p.category+'</div><h3>'+p.name+'</h3><div class="product-bottom"><span class="price '+(p.sizes[0][1]==null?'pending':'')+'">'+money(p.sizes[0][1])+'</span><button class="view-btn" data-product="'+p.id+'" aria-label="View '+p.name+'">↗</button></div></div></article>').join('');
   document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter);b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
 }
 function setFilter(f){
@@ -55,7 +55,7 @@ function showSlide(i){
   hero.style.setProperty('--hero-base',s.base);hero.style.setProperty('--hero-rgb',s.rgb);
   $('#hero-image').src=photo(s.image);$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
   $('#hero-title').innerHTML=s.title;$('#hero-kicker').textContent=s.kicker;$('#hero-description').textContent=s.description;
-  $('#hero-shop').innerHTML=s.label;$('#slide-number').textContent='0'+(slide+1);
+  $('#hero-shop').innerHTML=s.label+' <span aria-hidden="true">↗</span>';$('#slide-number').textContent='0'+(slide+1);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     [$('.hero-copy'),$('#hero-image')].forEach(el=>el.animate([{opacity:.25},{opacity:1}],{duration:450,easing:'ease-out'}));
   }
@@ -71,8 +71,10 @@ function openPanel(kind){
   root.querySelector('.close-btn').focus();
 }
 function detail(id){
-  if(panel)closePanel();
-  location.hash='product/'+id;
+  selected=products.find(p=>p.id===id);if(!selected)return;
+  const p=selected;
+  $('#modal-content').innerHTML='<div class="detail-layout"><div class="detail-visual">'+(p.image?'<img class="detail-image" id="detail-photo" src="'+photo(p.image)+'" alt="'+p.name+' packaging">':art(p))+(p.back?'<div class="gallery-controls"><button class="active" data-gallery="front">Front</button><button data-gallery="back">Back</button></div>':'')+'</div><div class="detail-copy"><div class="product-category">'+p.category+'</div><h2>'+p.name+'</h2><p>'+p.description+'</p><div class="price" id="detail-price">'+money(p.sizes[0][1])+'</div><label for="size">Pack size</label><select class="size-select" id="size">'+p.sizes.map((s,i)=>'<option value="'+i+'">'+s[0]+(s[1]==null?' · price pending':'')+'</option>').join('')+'</select><button class="gold-btn" id="add-bag" '+(p.sizes[0][1]==null?'disabled':'')+'>Add to bag <span>↗</span></button></div></div>';
+  openPanel('product');
 }
 function cartPanel(){
   $('#drawer-title').textContent='Shopping bag';
@@ -94,13 +96,6 @@ function searchResults(q){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
-  if(b.dataset.add){
-    const p=products.find(x=>x.id===b.dataset.add),s=p?.sizes[0];
-    if(!s||s[1]==null)return;
-    const item=cart.find(c=>c.id===p.id&&c.size===s[0]);
-    if(item){if(item.qty<99)item.qty++}else cart.push({id:p.id,size:s[0],qty:1});
-    saveCart();toast('Added to your bag');return;
-  }
   if(b.classList.contains('brand')){setFilter('Cocoa');showSlide(0)}
   if(b.dataset.filter)setFilter(b.dataset.filter);
   if(b.dataset.nav){setFilter(b.dataset.nav);$('#mobile-nav').hidden=true}
@@ -112,6 +107,10 @@ document.addEventListener('click',e=>{
   if(b.id==='next-slide')showSlide(slide+1);
   if(b.id==='hero-shop'){setFilter(slides[slide].filter);$('#shop').scrollIntoView({behavior:'smooth'})}
   if(b.classList.contains('close-btn')||b.id==='continue-shop')closePanel();
+  if(b.dataset.gallery && selected){
+    $('#detail-photo').src=photo(b.dataset.gallery==='back'?selected.back:selected.image);
+    document.querySelectorAll('[data-gallery]').forEach(x=>x.classList.toggle('active',x===b));
+  }
   if(b.id==='add-bag' && selected){
     const s=selected.sizes[Number($('#size').value)];if(s[1]==null)return;
     const item=cart.find(c=>c.id===selected.id&&c.size===s[0]);
@@ -148,7 +147,7 @@ let autoSlide=null, focusHero=false, userPaused=false;
 function scheduleSlides(){
   clearInterval(autoSlide);
   if(!motionPreference.matches && !focusHero && !userPaused && !document.hidden){
-    autoSlide=setInterval(()=>showSlide(slide+1),2500);
+    autoSlide=setInterval(()=>showSlide(slide+1),6000);
   }
 }
 const heroElement=$('.hero');
@@ -165,42 +164,9 @@ $('#pause-slide').addEventListener('click',()=>{
   scheduleSlides();
 });
 scheduleSlides();
-let galleryImages=[],galleryIndex=0;
-function renderProductPage(){
-  const match=location.hash.match(/^#product\/([a-z-]+)$/);
-  const p=match?products.find(x=>x.id===match[1]):null;
-  document.body.classList.toggle('product-view',!!p);
-  $('#product-page').hidden=!p;
-  if(!p){selected=null;return}
-  if(panel)closePanel();
-  selected=p;
-  galleryImages=[p.image,p.back,p.extra].filter(Boolean);
-  galleryIndex=0;
-  $('#product-page-content').innerHTML='<div class="product-page-layout"><div class="page-gallery">'+
-    (galleryImages.length?'<div class="gallery-stage"><div class="gallery-zoom"><img id="page-image" src="'+photo(galleryImages[0])+'" alt="'+p.name+' packaging"></div></div><div class="page-gallery-nav"><button id="gallery-prev" aria-label="Previous image">←</button><div class="gallery-thumbs">'+galleryImages.map((im,i)=>'<button data-thumb="'+i+'" aria-label="Product image '+(i+1)+'" aria-pressed="'+(i===0)+'"><img src="'+photo(im)+'" alt=""></button>').join('')+'</div><button id="gallery-next" aria-label="Next image">→</button></div>':art(p))+
-    '</div><div class="page-purchase"><div class="product-category">'+p.category+'</div><h1>'+p.name+'</h1><p>'+p.description+'</p><div class="page-price price" id="detail-price">'+money(p.sizes[0][1])+'</div><label for="size">Pack size</label><select class="size-select" id="size">'+p.sizes.map((s,i)=>'<option value="'+i+'">'+s[0]+(s[1]==null?' · price pending':'')+'</option>').join('')+'</select><button class="gold-btn" id="add-bag" '+(p.sizes[0][1]==null?'disabled':'')+'>Add to bag</button><p class="purchase-note">Shopping preview · Payments are unavailable.</p></div></div>';
-  $('.page-purchase').insertAdjacentHTML('beforeend','<section class="about-product"><h2>About this product</h2><p>'+p.description+'</p><p><strong>Pack sizes</strong> · '+p.sizes.map(s=>s[0]).join(', ')+'</p></section>');
-  window.scrollTo(0,0);
-}
-function showGallery(i){
-  if(!galleryImages.length)return;
-  galleryIndex=(i+galleryImages.length)%galleryImages.length;
-  $('#page-image').src=photo(galleryImages[galleryIndex]);
-  $('#page-image').alt=selected.name+' · image '+(galleryIndex+1);
-  document.querySelectorAll('[data-thumb]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.thumb)===galleryIndex)));
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.thumb!==undefined)showGallery(Number(b.dataset.thumb));
-  if(b.id==='gallery-prev')showGallery(galleryIndex-1);
-  if(b.id==='gallery-next')showGallery(galleryIndex+1);
-});
-window.addEventListener('hashchange',renderProductPage);
-renderProductPage();
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}});
   },{threshold:0.08});
   document.querySelectorAll('.story,.site-footer').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)});
 }
-
