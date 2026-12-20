@@ -27,10 +27,13 @@
     <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
       <a href="#shop" data-nav="Cocoa">Chocolate &amp; Cocoa</a><a href="#shop" data-nav="Spices">Spices</a><a href="#shop" data-nav="All">Shop all</a><a href="https://www.caramin.in/about.html">Our story</a>
     </nav>
+    <nav class="quick-nav" aria-label="Shop categories">
+      <a href="#shop" data-nav="Cocoa">Chocolate &amp; Cocoa</a><a href="#shop" data-nav="Spices">Spices</a><a href="#shop" data-nav="All">Shop all</a>
+    </nav>
   </header>
   <main>
     <section class="hero" aria-label="Featured collections">
-      <div class="hero-art"><img id="hero-image" src="assets/cocoa-powder.webp" alt="Caramin cocoa powder packaging"></div>
+      <div class="hero-art" role="button" tabindex="0" aria-label="View featured product image"><img id="hero-image" src="assets/cocoa-powder.webp" alt="Caramin cocoa powder packaging"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -82,5 +85,12 @@
     <button class="close-btn modal-close" aria-label="Close product details">×</button><div id="modal-content"></div>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="image-viewer" id="image-viewer" aria-label="Full product image">
+    <button class="close-btn" id="image-close" aria-label="Close image">×</button>
+    <img id="full-image" alt="">
+  </dialog>
 </body>
 </html>
+
+
+
