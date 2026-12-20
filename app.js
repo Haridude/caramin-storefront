@@ -112,7 +112,6 @@ document.addEventListener('click',e=>{
   if(b.id==='next-slide')showSlide(slide+1);
   if(b.id==='hero-shop'){setFilter(slides[slide].filter);$('#shop').scrollIntoView({behavior:'smooth'})}
   if(b.classList.contains('close-btn')||b.id==='continue-shop')closePanel();
-  if(b.id==='hero-view')viewImage(slides[slide].image,slides[slide].title.replace(/<br>/g,' ').replace(/&amp;/g,'&'));
   if(b.dataset.zoom==='product' && selected?.image)viewImage(selected.image,selected.name);
   if(b.id==='image-close')$('#image-viewer').close();
   if(b.id==='add-bag' && selected){
