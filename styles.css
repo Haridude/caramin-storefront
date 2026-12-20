@@ -191,3 +191,28 @@ footer a{margin-left:auto}
 .product-card:hover .view-btn{background:var(--ink);color:var(--cream)}
 .modal,.drawer{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(prefers-reduced-motion:reduce){.hero-copy{animation:none}}
+/* Keep the entire package visible in every view */
+.hero-art img,.hero-art img:hover{width:100%;height:100%;left:0;right:0;transform:none;object-fit:contain;mask-image:none}
+.hero-art,#detail-photo{cursor:zoom-in}
+.product-photo img,.product-photo:hover img{object-fit:contain;transform:none}
+.product-photo{aspect-ratio: .75}
+.detail-visual{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;gap:8px}
+.detail-image{height:clamp(240px,48vh,480px);min-height:0;width:100%;object-fit:contain}
+.zoom-btn,.image-link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.zoom-btn{color:var(--ink);padding:8px}
+.image-link{color:inherit;margin:10px 0 0 14px;padding:6px}
+.image-viewer{border:0;border-radius:20px;padding:12px;background:#302820;max-width:94vw;max-height:94dvh;overflow:hidden}
+.image-viewer::backdrop{background:rgba(20,15,12,.8);backdrop-filter:blur(8px)}
+.image-viewer img{display:block;max-width:90vw;max-height:85dvh;object-fit:contain}
+.image-viewer .close-btn{position:absolute;right:16px;top:16px;z-index:1}
+@media(max-width:650px){.hero-inner{height:650px;min-height:650px;padding-top:300px}.hero-art{height:290px}.detail-image{height:min(33vh,290px)}.image-link{margin-left:6px;font-size:12px}}
+.desktop-nav a[data-nav],.quick-nav a{border:1px solid #79634e;border-radius:999px;padding:10px 15px;color:#f2d3af;font-weight:700;background:rgba(215,179,142,.08)}
+.desktop-nav{gap:9px}
+.desktop-nav a[data-nav="Cocoa"],.quick-nav a[data-nav="Cocoa"]{background:#d7b38e;color:#30251c;border-color:#d7b38e}
+.desktop-nav a[data-nav]:hover,.quick-nav a:hover{background:#ebcba8;color:#30251c}
+.quick-nav{display:none}
+@media(max-width:650px){
+  .quick-nav{display:flex;gap:7px;align-items:center;padding:0 5% 12px;overflow-x:auto;scrollbar-width:none}
+  .quick-nav a{white-space:nowrap;padding:8px 11px;font-size:12px}
+}
+
