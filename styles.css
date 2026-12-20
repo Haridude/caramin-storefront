@@ -260,5 +260,17 @@ footer a{margin-left:auto}
   .hero-shade{background:linear-gradient(0deg,var(--hero-base,#462920) 0%,var(--hero-base,#462920) 35%,rgba(var(--hero-rgb,70,41,32),.95) 43%,transparent 60%)}
 }
 .hero-art img,.hero-art img:hover{-webkit-mask-image:none;mask-image:none;cursor:default}
+@supports (-webkit-touch-callout: none){
+  @media(max-width:650px){
+    .hero-art img,.hero-art img:hover{
+      -webkit-transform:translateX(-50%);
+      transform:translateX(-50%);
+      -webkit-mask-image:none;
+      mask-image:none;
+      object-fit:contain;
+    }
+  }
+}
+
 
 
