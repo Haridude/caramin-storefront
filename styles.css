@@ -269,4 +269,5 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .hero-art{height:330px}
   .hero-inner{height:auto;min-height:650px;padding-top:325px}
 }
+.hero-art,.gallery-zoom,#detail-photo{cursor:default}
 
