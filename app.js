@@ -53,7 +53,7 @@ function showSlide(i){
   const s=slides[slide],hero=$('.hero');
   hero.classList.toggle('light-slide',!!s.light);
   hero.style.setProperty('--hero-base',s.base);hero.style.setProperty('--hero-rgb',s.rgb);
-  $('#hero-image').src=photo(s.image);$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
+  $('#hero-image').src=photo(s.image+'-hero');$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
   $('#hero-title').innerHTML=s.title;$('#hero-kicker').textContent=s.kicker;$('#hero-description').textContent=s.description;
   $('#hero-shop').innerHTML=s.label+' <span aria-hidden="true">↗</span>';$('#slide-number').textContent='0'+(slide+1);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -153,8 +153,6 @@ function viewImage(image,name){
 }
 $('#image-viewer').addEventListener('click',e=>{if(e.target===$('#image-viewer'))$('#image-viewer').close()});
 function viewCurrentSlide(){viewImage(slides[slide].image,slides[slide].title.replace(/<br>/g,' ').replace(/&amp;/g,'&'))}
-$('.hero-art').addEventListener('click',viewCurrentSlide);
-$('.hero-art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();viewCurrentSlide()}});
 $('#modal-content').addEventListener('click',e=>{if(e.target.id==='detail-photo'&&selected?.image)viewImage(selected.image,selected.name)});
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let autoSlide=null, focusHero=false, userPaused=false;
@@ -184,6 +182,5 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
   },{threshold:0.08});
   document.querySelectorAll('.story,.site-footer').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)});
 }
-
 
 
