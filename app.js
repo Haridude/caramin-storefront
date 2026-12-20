@@ -18,8 +18,6 @@ const slides = [
 const $ = s => document.querySelector(s);
 const money = n => n == null ? 'Price coming soon' : '₹' + n.toLocaleString('en-IN');
 const photo = name => 'assets/' + name + '.webp';
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-const heroPhoto = name => 'assets/' + name + '-hero.' + (isIOS?'png':'webp');
 let filter='Cocoa', slide=0, selected=null, panel=null, lastFocus=null, timer;
 let cart=[];
 try {
@@ -55,7 +53,7 @@ function showSlide(i){
   const s=slides[slide],hero=$('.hero');
   hero.classList.toggle('light-slide',!!s.light);
   hero.style.setProperty('--hero-base',s.base);hero.style.setProperty('--hero-rgb',s.rgb);
-  $('#hero-image').src=heroPhoto(s.image);$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
+  $('#hero-image').src=photo(s.image+'-hero');$('#hero-image').alt='Caramin '+s.filter.toLowerCase()+' packaging';
   $('#hero-title').innerHTML=s.title;$('#hero-kicker').textContent=s.kicker;$('#hero-description').textContent=s.description;
   $('#hero-shop').innerHTML=s.label+' <span aria-hidden="true">↗</span>';$('#slide-number').textContent='0'+(slide+1);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -148,7 +146,6 @@ document.addEventListener('keydown',e=>{
   }
 });
 render();updateCount();
-if(isIOS)$('#hero-image').src=heroPhoto(slides[0].image);
 function viewImage(image,name){
   $('#full-image').src=photo(image);
   $('#full-image').alt=name+' packaging';
@@ -185,6 +182,5 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
   },{threshold:0.08});
   document.querySelectorAll('.story,.site-footer').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)});
 }
-
 
 
